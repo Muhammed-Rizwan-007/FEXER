@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Minimalist Multi-File Program Vault for Web Dev (Django/Flask), R Data Science, and Digital Image Processing.">
+  <title>SubjectVault | Multi-File Program Studio</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Prism Syntax Highlighting -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-r.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-css.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js" defer></script>
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Ambient Background Glow -->
+  <div class="background-glow"></div>
+
+  <div class="app-layout">
+    
+    <!-- Minimal Top Header Navigation -->
+    <header class="top-header">
+      <div class="brand">
+        <div class="logo-dot"></div>
+        <span class="brand-title">SUBJECTVAULT</span>
+      </div>
+
+      <!-- 3 Subject Page Tabs -->
+      <nav class="subject-tabs">
+        <button class="tab-btn active" data-subject="subject1">
+          <i data-lucide="globe"></i>
+          <span>Subject 1: Web Dev (Django/Flask)</span>
+          <span class="count-badge" id="countSubject1">0</span>
+        </button>
+        <button class="tab-btn" data-subject="subject2">
+          <i data-lucide="bar-chart-3"></i>
+          <span>Subject 2: Data Science in R</span>
+          <span class="count-badge" id="countSubject2">0</span>
+        </button>
+        <button class="tab-btn" data-subject="subject3">
+          <i data-lucide="image"></i>
+          <span>Subject 3: Image Processing (Python)</span>
+          <span class="count-badge" id="countSubject3">0</span>
+        </button>
+      </nav>
+
+      <div class="header-right">
+        <button id="openAddModalBtn" class="btn-add">
+          <i data-lucide="plus"></i>
+          <span>Add Program</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Workspace Split View -->
+    <div class="workspace">
+      
+      <!-- Left Sidebar: Program List for Active Subject -->
+      <aside class="program-sidebar">
+        <div class="sidebar-header">
+          <div class="search-wrap">
+            <i data-lucide="search" class="search-icon"></i>
+            <input type="text" id="programSearch" placeholder="Search in this subject...">
+          </div>
+          <span class="sidebar-info" id="sidebarSubjectTitle">Subject Programs</span>
+        </div>
+
+        <div class="program-list" id="programListContainer">
+          <!-- Dynamic program list items -->
+        </div>
+      </aside>
+
+      <!-- Main Program Display Panel -->
+      <main class="program-view">
+        <div id="activeProgramContainer" class="program-details">
+          
+          <!-- Program Header -->
+          <div class="view-header">
+            <div class="title-group">
+              <span id="progNumberBadge" class="prog-num-badge">#01</span>
+              <h1 id="progTitle">Select a program</h1>
+              <span id="progLangBadge" class="lang-badge">Multi-File Project</span>
+            </div>
+            
+            <div class="actions-group">
+              <button id="copyActiveFileBtn" class="btn-action copy-btn">
+                <i data-lucide="copy"></i>
+                <span id="copyBtnLabel">Copy Active File</span>
+              </button>
+              <button id="editProgBtn" class="btn-action">
+                <i data-lucide="edit-3"></i>
+              </button>
+              <button id="deleteProgBtn" class="btn-action danger-action">
+                <i data-lucide="trash-2"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Description / Objective -->
+          <div id="progDescWrap" class="desc-box">
+            <p id="progDesc">Program objective will appear here.</p>
+          </div>
+
+          <!-- Multi-File Code Panel -->
+          <div class="code-panel">
+            
+            <!-- Multi-File Tabs Header -->
+            <div id="fileTabsContainer" class="file-tabs-bar">
+              <!-- Dynamic file tabs generated here -->
+            </div>
+
+            <!-- Active Code File Bar -->
+            <div class="code-bar">
+              <span class="code-bar-title" id="activeFileNameTitle">
+                <i data-lucide="file-code"></i> app.py
+              </span>
+              <span id="progLineCount" class="code-bar-lines">0 lines</span>
+            </div>
+
+            <!-- Code Content Viewport -->
+            <div class="code-viewport">
+              <pre><code id="codeBlock" class="language-python"></code></pre>
+            </div>
+          </div>
+
+          <!-- Output / Notes Panel -->
+          <div class="notes-panel">
+            <div class="notes-bar"><i data-lucide="terminal"></i> Terminal Execution / Project Notes</div>
+            <pre id="outputBlock" class="output-text"></pre>
+          </div>
+        </div>
+
+        <!-- Empty Subject State -->
+        <div id="emptyProgramState" class="empty-view hidden">
+          <i data-lucide="code-2" class="empty-icon"></i>
+          <h3>No Programs Found</h3>
+          <p>Click "Add Program" above to create a program for this subject.</p>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Add / Edit Multi-File Program Modal -->
+  <div id="programModal" class="modal-overlay hidden">
+    <div class="modal-content modal-large">
+      <div class="modal-header">
+        <h2 id="modalHeaderTitle">Add New Program</h2>
+        <button id="closeModalBtn" class="btn-close"><i data-lucide="x"></i></button>
+      </div>
+      <form id="programForm" class="modal-form">
+        <input type="hidden" id="formProgId">
+
+        <div class="form-row">
+          <div class="form-group flex-2">
+            <label for="formSubject">Subject Page</label>
+            <select id="formSubject" class="form-control">
+              <option value="subject1">Subject 1: Web Development with Python (Django / Flask)</option>
+              <option value="subject2">Subject 2: Introduction to Data Science using R</option>
+              <option value="subject3">Subject 3: Digital Image Processing (Python - OpenCV/PIL)</option>
+            </select>
+          </div>
+          <div class="form-group flex-3">
+            <label for="formTitle">Program Title <span class="req">*</span></label>
+            <input type="text" id="formTitle" class="form-control" placeholder="e.g. Flask REST API with Authentication" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="formDesc">Program Objective / Description</label>
+          <input type="text" id="formDesc" class="form-control" placeholder="Brief notes on project architecture and usage...">
+        </div>
+
+        <!-- Multi-File Builder Section -->
+        <div class="form-group">
+          <div class="form-files-header">
+            <label>Project Files (Terminal Commands, Python Files, HTML Templates)</label>
+            <button type="button" id="addFileEntryBtn" class="btn-sec tiny-btn">+ Add Another File</button>
+          </div>
+          
+          <div id="modalFilesList" class="modal-files-list">
+            <!-- Dynamic file rows built via JS -->
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="formOutput">Terminal Execution Output / Project Notes</label>
+          <textarea id="formOutput" class="form-control code-font" rows="3" placeholder="Enter expected console output or execution steps..."></textarea>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" id="cancelFormBtn" class="btn-sec">Cancel</button>
+          <button type="submit" class="btn-pri">Save Program Bundle</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
